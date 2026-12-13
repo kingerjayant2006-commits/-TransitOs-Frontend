@@ -1,0 +1,403 @@
+
+/* =================================
+   GLOBAL PAGE
+================================= */
+
+.signin-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f4f7fa;
+  overflow: hidden;
+}
+
+/* =================================
+   BRANDING SECTION
+================================= */
+
+.signin-brand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #f7fafc);
+  color: #0d2a4a;
+  padding: 48px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #e8edf2;
+  isolation: isolate;
+}
+
+.signin-brand::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(20, 184, 166, 0.13);
+  border-radius: 50%;
+  right: -180px;
+  top: 15%;
+  z-index: -1;
+  box-shadow:
+    0 0 0 45px rgba(20, 184, 166, 0.025),
+    0 0 0 90px rgba(20, 184, 166, 0.018);
+}
+
+.signin-brand::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: rgba(20, 184, 166, 0.08);
+  filter: blur(80px);
+  border-radius: 50%;
+  bottom: -100px;
+  left: 15%;
+  z-index: -1;
+}
+
+/* LOGO */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #0d2a4a;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand-logo > span span,
+.mobile-brand span {
+  color: #14b8a6;
+}
+
+.signin-page .brand-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #0d2a4a, #16436a);
+  color: #ffffff;
+  border-radius: 13px;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(13, 42, 74, 0.16);
+}
+
+.signin-page .brand-icon i {
+  position: absolute;
+  width: 13px;
+  height: 4px;
+  background: #14b8a6;
+  border-radius: 5px;
+  bottom: 8px;
+  right: 8px;
+}
+
+/* BRAND CONTENT */
+
+.brand-content {
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-tag {
+  display: inline-block;
+  color: #119b90;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 2.5px;
+  margin-bottom: 20px;
+}
+
+.brand-content h1 {
+  color: #0d2a4a;
+  font-size: clamp(36px, 4.2vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  margin: 0 0 24px;
+  font-weight: 800;
+}
+
+.brand-content p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 420px;
+}
+
+.brand-footer {
+  color: #119b90;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+}
+
+/* =================================
+   SIGN-IN SECTION
+================================= */
+
+.signin-form-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 30px;
+  background: #f4f7fa;
+}
+
+.signin-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 42px;
+  border: 1px solid #e8edf2;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(13, 42, 74, 0.06);
+}
+
+.mobile-brand {
+  display: none;
+  color: #0d2a4a;
+  font-size: 25px;
+  font-weight: 800;
+  margin-bottom: 35px;
+  letter-spacing: -0.7px;
+}
+
+.signin-heading {
+  margin-bottom: 32px;
+}
+
+.signin-heading h2 {
+  color: #0d2a4a;
+  font-size: 31px;
+  letter-spacing: -0.8px;
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.signin-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #24364b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.form-group input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 51px;
+  padding: 0 15px;
+  border: 1px solid #dce5ef;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #0d2a4a;
+  background: #f9fbfd;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #a0adbb;
+}
+
+.form-group input:hover {
+  border-color: #aabacb;
+}
+
+.form-group input:focus {
+  border-color: #14b8a6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.10);
+}
+
+/* PASSWORD VISIBILITY */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 68px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #119b90;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #0d2a4a;
+}
+
+/* REMEMBER ME */
+
+.signin-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+  font-size: 13px;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #526174;
+  cursor: pointer;
+}
+
+.remember-label input {
+  width: 15px;
+  height: 15px;
+  accent-color: #14b8a6;
+  cursor: pointer;
+}
+
+/* SIGN-IN BUTTON */
+
+.signin-button {
+  width: 100%;
+  height: 52px;
+  background: #0d2a4a;
+  border: none;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(13, 42, 74, 0.13);
+  transition: all 0.2s ease;
+}
+
+.signin-button:hover {
+  background: #119b90;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 17px rgba(20, 184, 166, 0.18);
+}
+
+.signin-button:active {
+  transform: translateY(0);
+}
+
+/* FEEDBACK */
+
+.signin-message {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #ffd5d2;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 17px;
+}
+
+/* BOTTOM TEXT */
+
+.signin-bottom {
+  text-align: center;
+  color: #8995a5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 28px;
+}
+
+.signup-link {
+  color: #119b90;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color 0.2s ease;
+}
+
+.signup-link:hover {
+  color: #0d2a4a;
+  text-decoration: underline;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .signin-page {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .signin-card {
+    padding: 32px;
+  }
+
+  .brand-content h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signin-page {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .signin-brand {
+    display: none;
+  }
+
+  .signin-form-section {
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  .signin-card {
+    max-width: 440px;
+    padding: 32px 25px;
+  }
+
+  .mobile-brand {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  .signin-card {
+    padding: 27px 19px;
+  }
+
+  .signin-heading h2 {
+    font-size: 27px;
+  }
+}

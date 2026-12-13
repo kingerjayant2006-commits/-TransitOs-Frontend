@@ -1,0 +1,172 @@
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-right: 1px solid #e8edf2;
+  padding: 24px 15px;
+  transition: width 0.25s ease, min-width 0.25s ease;
+  z-index: 20;
+}
+
+.sidebar.collapsed {
+  width: 82px;
+  min-width: 82px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 5px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* TransitOS Brand Logo */
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #0a1e38, #16436a);
+  color: #ffffff;
+
+  border-radius: 13px;
+  box-shadow: 0 4px 10px rgba(10, 30, 56, 0.16);
+}
+
+.brand-icon span {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  transform: translateY(-1px);
+}
+
+.brand-icon i {
+  position: absolute;
+  width: 13px;
+  height: 4px;
+  background: #14b8a6;
+  border-radius: 5px;
+  bottom: 8px;
+  right: 8px;
+}
+.brand-name h2 {
+  color: #0a1e38;
+  font-size: 21px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.brand-name h2 span {
+  color: #14b8a6;
+}
+
+.brand-name .brand-tagline {
+  display: block;
+  color: #8491a3;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.collapse-button {
+  border: none;
+  background: #f2f5f8;
+  color: #526176;
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sidebar-section-label {
+  color: #9aa5b3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 34px 12px 13px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 12px;
+  color: #66758a;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-link:hover {
+  background: #f3f8f8;
+  color: #0d2a4a;
+}
+
+.sidebar-link.active {
+  background: #e9f8f6;
+  color: #109b91;
+  font-weight: 700;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #edf0f4;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.logout-link:hover {
+  color: #d64c4c;
+  background: #fff3f3;
+}
+
+.collapsed .sidebar-top {
+  flex-direction: column;
+  gap: 18px;
+}
+
+.collapsed .brand {
+  justify-content: center;
+}
+
+.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 0;
+}
