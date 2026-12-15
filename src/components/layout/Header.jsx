@@ -12,12 +12,18 @@ import {
   AlertTriangle,
   Clock3,
   Info,
+  Check,
+  CheckCheck,
 } from "lucide-react";
 import "./Header.css";
 import { getCurrentUser } from "../../utils/auth";
 import { useAppData } from "../../context/AppDataContext";
 import { searchDashboardData } from "../../utils/globalSearch";
-import { generateNotifications } from "../../utils/notifications";
+import {
+  generateNotifications,
+  loadReadNotificationIds,
+  saveReadNotificationIds,
+} from "../../utils/notifications";
 
 const CATEGORY_ICONS = {
   shipments: Package,
@@ -42,6 +48,9 @@ function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [readNotificationIds, setReadNotificationIds] = useState(
+    loadReadNotificationIds
+  );
 
   const searchContainerRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -53,6 +62,23 @@ function Header() {
   );
 
   const notifications = useMemo(() => generateNotifications(data), [data]);
+
+  const readNotificationSet = useMemo(
+    () => new Set(readNotificationIds),
+    [readNotificationIds]
+  );
+
+  const unreadCount = useMemo(
+    () =>
+      notifications.filter(
+        (notification) => !readNotificationSet.has(notification.id)
+      ).length,
+    [notifications, readNotificationSet]
+  );
+
+  useEffect(() => {
+    saveReadNotificationIds(readNotificationIds);
+  }, [readNotificationIds]);
 
   const showSearchDropdown = isSearchOpen && searchQuery.trim().length > 0;
 
@@ -119,7 +145,21 @@ function Header() {
     setIsNotificationsOpen((previous) => !previous);
   }
 
+  function markNotificationAsRead(notificationId) {
+    setReadNotificationIds((previous) =>
+      previous.includes(notificationId) ? previous : [...previous, notificationId]
+    );
+  }
+
+  function handleMarkAllAsRead() {
+    const allIds = notifications.map((notification) => notification.id);
+    setReadNotificationIds((previous) =>
+      Array.from(new Set([...previous, ...allIds]))
+    );
+  }
+
   function handleNotificationClick(notification) {
+    markNotificationAsRead(notification.id);
     setIsNotificationsOpen(false);
     navigate(notification.path);
   }
@@ -216,15 +256,17 @@ function Header() {
           <button
             type="button"
             className="notification-button"
-            aria-label="Notifications"
+            aria-label={
+              unreadCount > 0
+                ? `Notifications (${unreadCount} unread)`
+                : "Notifications"
+            }
             aria-expanded={isNotificationsOpen}
             aria-haspopup="true"
             onClick={handleToggleNotifications}
           >
             <Bell size={19} />
-            {notifications.length > 0 && (
-              <span className="notification-dot"></span>
-            )}
+            {unreadCount > 0 && <span className="notification-dot"></span>}
           </button>
 
           {isNotificationsOpen && (
@@ -236,8 +278,23 @@ function Header() {
               <div className="notification-dropdown-header">
                 <div>
                   <strong>Notifications</strong>
-                  <span>{notifications.length} operational alerts</span>
+                  <span>
+                    {unreadCount > 0
+                      ? `${unreadCount} unread alert${unreadCount === 1 ? "" : "s"}`
+                      : "All notifications read"}
+                  </span>
                 </div>
+
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    className="mark-all-read-button"
+                    onClick={handleMarkAllAsRead}
+                  >
+                    <CheckCheck size={14} />
+                    Mark all read
+                  </button>
+                )}
               </div>
 
               {notifications.length > 0 ? (
@@ -245,11 +302,12 @@ function Header() {
                   {notifications.map((notification) => {
                     const SeverityIcon =
                       SEVERITY_ICONS[notification.severity] || Info;
+                    const isRead = readNotificationSet.has(notification.id);
 
                     return (
                       <div
                         key={notification.id}
-                        className="notification-item"
+                        className={`notification-item ${isRead ? "read" : "unread"}`}
                         onClick={() => handleNotificationClick(notification)}
                         role="button"
                         tabIndex={0}
@@ -267,10 +325,33 @@ function Header() {
                         </span>
 
                         <div className="notification-content">
-                          <strong>{notification.title}</strong>
+                          <div className="notification-title-row">
+                            <strong>{notification.title}</strong>
+                            {!isRead && (
+                              <span
+                                className="notification-unread-dot"
+                                aria-label="Unread"
+                              ></span>
+                            )}
+                          </div>
                           <p>{notification.message}</p>
                           <span>{notification.meta}</span>
                         </div>
+
+                        {!isRead && (
+                          <button
+                            type="button"
+                            className="notification-read-btn"
+                            title="Mark as read"
+                            aria-label={`Mark ${notification.title} as read`}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              markNotificationAsRead(notification.id);
+                            }}
+                          >
+                            <Check size={13} />
+                          </button>
+                        )}
                       </div>
                     );
                   })}

@@ -1,3 +1,23 @@
+const READ_NOTIFICATIONS_KEY = "transitos_read_notifications";
+
+export function loadReadNotificationIds() {
+  try {
+    const saved = localStorage.getItem(READ_NOTIFICATIONS_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveReadNotificationIds(ids) {
+  try {
+    localStorage.setItem(READ_NOTIFICATIONS_KEY, JSON.stringify(ids));
+  } catch (error) {
+    console.error("Unable to save read notifications:", error);
+  }
+}
+
 export function generateNotifications(data = {}) {
   const shipments = data.shipments || [];
   const vehicles = data.vehicles || [];
