@@ -46,6 +46,11 @@
   --tos-chart-tick: #94a3b8;
 }
 
+[data-theme="dark"] .signin-page,
+[data-theme="dark"] .signup-page {
+  color-scheme: light;
+}
+
 *{
   margin: 0;
   padding: 0;

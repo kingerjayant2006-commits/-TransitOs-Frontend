@@ -1,4 +1,6 @@
-import { getCurrentUser } from "../utils/auth";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getCurrentUser, USER_UPDATED_EVENT } from "../utils/auth";
 
 import {
   Package,
@@ -43,8 +45,22 @@ function Dashboard() {
   } = data;
 
   // Current user
-  const currentUser = getCurrentUser();
+  const [currentUser, setCurrentUser] = useState(getCurrentUser);
   const ownerName = currentUser?.fullName || "Admin";
+
+  useEffect(() => {
+    function handleUserUpdated() {
+      setCurrentUser(getCurrentUser());
+    }
+
+    window.addEventListener(USER_UPDATED_EVENT, handleUserUpdated);
+    window.addEventListener("storage", handleUserUpdated);
+
+    return () => {
+      window.removeEventListener(USER_UPDATED_EVENT, handleUserUpdated);
+      window.removeEventListener("storage", handleUserUpdated);
+    };
+  }, []);
 
   // Today's day and date
   const today = new Date();
@@ -436,12 +452,12 @@ function Dashboard() {
             <strong>{formatCurrency(totalExpenses)}</strong>
           </div>
 
-          <a
-            href="/dashboard/expenses"
+          <Link
+            to="/dashboard/expenses"
             className="view-all-link"
           >
             Manage <ArrowUpRight size={15} />
-          </a>
+          </Link>
         </div>
 
         <div className="expense-summary-grid">
@@ -478,12 +494,12 @@ function Dashboard() {
               <p>Latest shipment activity</p>
             </div>
 
-            <a
-              href="/dashboard/shipments"
+            <Link
+              to="/dashboard/shipments"
               className="view-all-link"
             >
               View all <ArrowUpRight size={15} />
-            </a>
+            </Link>
           </div>
 
           <div className="shipment-table-wrapper">
@@ -545,8 +561,8 @@ function Dashboard() {
               const Icon = action.icon;
 
               return (
-                <a
-                  href={action.path}
+                <Link
+                  to={action.path}
                   className="quick-action"
                   key={action.label}
                 >
@@ -557,7 +573,7 @@ function Dashboard() {
                   <strong>{action.label}</strong>
 
                   <ArrowUpRight size={16} />
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -572,12 +588,12 @@ function Dashboard() {
             <p>Latest recorded expenses</p>
           </div>
 
-          <a
-            href="/dashboard/expenses"
+          <Link
+            to="/dashboard/expenses"
             className="view-all-link"
           >
             View all <ArrowUpRight size={15} />
-          </a>
+          </Link>
         </div>
 
         {recentExpenses.length === 0 ? (

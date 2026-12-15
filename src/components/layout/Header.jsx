@@ -372,35 +372,36 @@ function Header() {
                       <div
                         key={notification.id}
                         className={`notification-item ${isRead ? "read" : "unread"}`}
-                        onClick={() => handleNotificationClick(notification)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            event.preventDefault();
-                            handleNotificationClick(notification);
-                          }
-                        }}
                       >
-                        <span
-                          className={`notification-icon ${notification.severity}`}
+                        <button
+                          type="button"
+                          className="notification-item-trigger"
+                          onClick={() => handleNotificationClick(notification)}
                         >
-                          <SeverityIcon size={15} />
-                        </span>
+                          <span
+                            className={`notification-icon ${notification.severity}`}
+                          >
+                            <SeverityIcon size={15} />
+                          </span>
 
-                        <div className="notification-content">
-                          <div className="notification-title-row">
-                            <strong>{notification.title}</strong>
-                            {!isRead && (
-                              <span
-                                className="notification-unread-dot"
-                                aria-label="Unread"
-                              ></span>
-                            )}
-                          </div>
-                          <p>{notification.message}</p>
-                          <span>{notification.meta}</span>
-                        </div>
+                          <span className="notification-content">
+                            <span className="notification-title-row">
+                              <strong>{notification.title}</strong>
+                              {!isRead && (
+                                <span
+                                  className="notification-unread-dot"
+                                  aria-label="Unread"
+                                ></span>
+                              )}
+                            </span>
+                            <span className="notification-message">
+                              {notification.message}
+                            </span>
+                            <span className="notification-meta">
+                              {notification.meta}
+                            </span>
+                          </span>
+                        </button>
 
                         {!isRead && (
                           <button
@@ -408,10 +409,9 @@ function Header() {
                             className="notification-read-btn"
                             title="Mark as read"
                             aria-label={`Mark ${notification.title} as read`}
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              markNotificationAsRead(notification.id);
-                            }}
+                            onClick={() =>
+                              markNotificationAsRead(notification.id)
+                            }
                           >
                             <Check size={13} />
                           </button>

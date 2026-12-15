@@ -12,10 +12,13 @@
 
 .header-search-wrapper {
   position: relative;
+  flex: 0 1 340px;
+  min-width: 0;
 }
 
 .header-search {
-  width: 340px;
+  width: 100%;
+  max-width: 340px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -306,9 +309,21 @@
 .notification-item {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 8px;
   padding: 12px 15px;
   border-bottom: 1px solid #f2f4f7;
+}
+
+.notification-item-trigger {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -360,6 +375,8 @@
 .notification-content {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .notification-title-row {
@@ -403,14 +420,14 @@
   background: #eaf8f6;
 }
 
-.notification-content p {
+.notification-message {
   margin: 0 0 4px;
   color: #637187;
   font-size: 11px;
   line-height: 1.4;
 }
 
-.notification-content span {
+.notification-meta {
   color: #9aa5b3;
   font-size: 10px;
 }
@@ -567,6 +584,18 @@
   color: #c53030;
 }
 
+@media (max-width: 900px) {
+  .dashboard-header {
+    padding: 0 20px;
+    gap: 14px;
+  }
+
+  .header-actions {
+    gap: 14px;
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 650px) {
   .dashboard-header {
     height: 66px;
@@ -595,6 +624,11 @@
 
   .header-actions {
     gap: 10px;
+  }
+
+  .notification-dropdown {
+    right: -48px;
+    width: calc(100vw - 30px);
   }
 }
 
@@ -644,8 +678,8 @@
 [data-theme="dark"] .search-group-header,
 [data-theme="dark"] .search-empty-state p,
 [data-theme="dark"] .notification-dropdown-header span,
-[data-theme="dark"] .notification-content p,
-[data-theme="dark"] .notification-content span,
+[data-theme="dark"] .notification-message,
+[data-theme="dark"] .notification-meta,
 [data-theme="dark"] .notification-empty p,
 [data-theme="dark"] .profile-dropdown-header span,
 [data-theme="dark"] .admin-details span {
