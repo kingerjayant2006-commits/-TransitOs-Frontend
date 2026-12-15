@@ -9,6 +9,7 @@ import Shipments from "./pages/shipments/Shipments";
 import Expenses from "./pages/expenses/Expenses";
 import Settings from "./pages/settings/Settings";
 import { AppDataProvider } from "./context/AppDataContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { getCurrentUser } from "./utils/auth";
 
 function ProtectedRoute({ children }) {
@@ -23,52 +24,54 @@ function ProtectedRoute({ children }) {
 
 function App() {
   return (
-    <Routes>
-      {/* Default route */}
-      <Route
-        path="/"
-        element={<Navigate to="/signin" replace />}
-      />
-
-      {/* Authentication routes */}
-      <Route path="/signin" element={<SignIn />} />
-      <Route path="/signup" element={<SignUp />} />
-
-      {/* Dashboard routes */}
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <AppDataProvider>
-              <DashboardLayout />
-            </AppDataProvider>
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<Dashboard />} />
-
+    <ThemeProvider>
+      <Routes>
+        {/* Default route */}
         <Route
-          path="shipments"
-          element={<Shipments />}
+          path="/"
+          element={<Navigate to="/signin" replace />}
         />
-        <Route path="vehicles" element={<Vehicles />} />
-        <Route path="drivers" element={<Drivers />} />
-        <Route path="expenses" element={<Expenses />} />
-        <Route path="settings" element={<Settings />} />
 
-        {/* Redirect unimplemented modules */}
+        {/* Authentication routes */}
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+
+        {/* Dashboard routes */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <AppDataProvider>
+                <DashboardLayout />
+              </AppDataProvider>
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+
+          <Route
+            path="shipments"
+            element={<Shipments />}
+          />
+          <Route path="vehicles" element={<Vehicles />} />
+          <Route path="drivers" element={<Drivers />} />
+          <Route path="expenses" element={<Expenses />} />
+          <Route path="settings" element={<Settings />} />
+
+          {/* Redirect unimplemented modules */}
+          <Route
+            path="*"
+            element={<Navigate to="/dashboard" replace />}
+          />
+        </Route>
+
+        {/* Invalid routes */}
         <Route
           path="*"
-          element={<Navigate to="/dashboard" replace />}
+          element={<Navigate to="/signin" replace />}
         />
-      </Route>
-
-      {/* Invalid routes */}
-      <Route
-        path="*"
-        element={<Navigate to="/signin" replace />}
-      />
-    </Routes>
+      </Routes>
+    </ThemeProvider>
   );
 }
 

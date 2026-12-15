@@ -16,6 +16,8 @@ import {
   CheckCheck,
   Settings,
   LogOut,
+  Sun,
+  Moon,
 } from "lucide-react";
 import "./Header.css";
 import {
@@ -24,6 +26,7 @@ import {
   USER_UPDATED_EVENT,
 } from "../../utils/auth";
 import { useAppData } from "../../context/AppDataContext";
+import { useTheme } from "../../context/ThemeContext";
 import { searchDashboardData } from "../../utils/globalSearch";
 import {
   generateNotifications,
@@ -47,6 +50,7 @@ const SEVERITY_ICONS = {
 function Header() {
   const navigate = useNavigate();
   const { data } = useAppData();
+  const { theme, toggleTheme } = useTheme();
 
   const [currentUser, setCurrentUser] = useState(getCurrentUser);
   const ownerName = currentUser?.fullName || "Admin";
@@ -297,7 +301,22 @@ function Header() {
       </div>
 
       <div className="header-actions">
-        <div className="notification-wrapper" ref={notificationsContainerRef}>
+        <div className="header-icon-actions">
+          <button
+            type="button"
+            className="theme-toggle-button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+            }
+            title={
+              theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+            }
+          >
+            {theme === "dark" ? <Moon size={19} /> : <Sun size={19} />}
+          </button>
+
+          <div className="notification-wrapper" ref={notificationsContainerRef}>
           <button
             type="button"
             className="notification-button"
@@ -409,6 +428,7 @@ function Header() {
               )}
             </div>
           )}
+          </div>
         </div>
 
         <div className="header-divider"></div>

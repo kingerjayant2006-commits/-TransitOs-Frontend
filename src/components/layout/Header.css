@@ -198,10 +198,17 @@
   gap: 21px;
 }
 
+.header-icon-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .notification-wrapper {
   position: relative;
 }
 
+.theme-toggle-button,
 .notification-button {
   position: relative;
   width: 38px;
@@ -215,6 +222,7 @@
   cursor: pointer;
 }
 
+.theme-toggle-button:hover,
 .notification-button:hover {
   background: #f6f8fa;
   color: #0a1e38;
