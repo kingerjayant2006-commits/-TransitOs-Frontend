@@ -18,7 +18,11 @@ import {
   LogOut,
 } from "lucide-react";
 import "./Header.css";
-import { getCurrentUser, logoutUser } from "../../utils/auth";
+import {
+  getCurrentUser,
+  logoutUser,
+  USER_UPDATED_EVENT,
+} from "../../utils/auth";
 import { useAppData } from "../../context/AppDataContext";
 import { searchDashboardData } from "../../utils/globalSearch";
 import {
@@ -44,7 +48,7 @@ function Header() {
   const navigate = useNavigate();
   const { data } = useAppData();
 
-  const currentUser = getCurrentUser();
+  const [currentUser, setCurrentUser] = useState(getCurrentUser);
   const ownerName = currentUser?.fullName || "Admin";
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -127,9 +131,18 @@ function Header() {
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
 
+    function handleUserUpdated() {
+      setCurrentUser(getCurrentUser());
+    }
+
+    window.addEventListener(USER_UPDATED_EVENT, handleUserUpdated);
+    window.addEventListener("storage", handleUserUpdated);
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener(USER_UPDATED_EVENT, handleUserUpdated);
+      window.removeEventListener("storage", handleUserUpdated);
     };
   }, []);
 

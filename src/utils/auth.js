@@ -1,5 +1,6 @@
 const USERS_KEY = "transitos_users";
 const CURRENT_USER_KEY = "transitos_current_user";
+export const USER_UPDATED_EVENT = "transitos-user-updated";
 
 const ITERATIONS = 310000;
 
@@ -151,6 +152,77 @@ export function getCurrentUser() {
     return savedUser ? JSON.parse(savedUser) : null;
   } catch {
     return null;
+  }
+}
+
+// Update the currently signed-in user's full name without altering credentials
+export function updateCurrentUserProfile(fullName) {
+  const trimmedName = typeof fullName === "string" ? fullName.trim() : "";
+
+  if (!trimmedName) {
+    return {
+      success: false,
+      message: "Full name cannot be empty.",
+    };
+  }
+
+  const inLocalStorage = localStorage.getItem(CURRENT_USER_KEY);
+  const inSessionStorage = sessionStorage.getItem(CURRENT_USER_KEY);
+
+  const targetStorage = inLocalStorage
+    ? localStorage
+    : inSessionStorage
+      ? sessionStorage
+      : null;
+
+  const rawSession = inLocalStorage || inSessionStorage;
+
+  if (!targetStorage || !rawSession) {
+    return {
+      success: false,
+      message: "No active user session found.",
+    };
+  }
+
+  try {
+    const currentUser = JSON.parse(rawSession);
+    const users = getUsers();
+
+    const updatedUsers = users.map((account) => {
+      const isMatch =
+        (currentUser.id && account.id === currentUser.id) ||
+        (currentUser.email && account.email === currentUser.email);
+
+      return isMatch ? { ...account, fullName: trimmedName } : account;
+    });
+
+    localStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
+
+    const updatedSessionUser = {
+      ...currentUser,
+      fullName: trimmedName,
+    };
+
+    targetStorage.setItem(
+      CURRENT_USER_KEY,
+      JSON.stringify(updatedSessionUser)
+    );
+
+    window.dispatchEvent(
+      new CustomEvent(USER_UPDATED_EVENT, { detail: updatedSessionUser })
+    );
+
+    return {
+      success: true,
+      user: updatedSessionUser,
+      message: "Profile updated successfully.",
+    };
+  } catch (error) {
+    console.error("Unable to update user profile:", error);
+    return {
+      success: false,
+      message: "Unable to update profile. Please try again.",
+    };
   }
 }
 

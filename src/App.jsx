@@ -7,6 +7,7 @@ import DashboardLayout from "./components/layout/DashboardLayout";
 import Dashboard from "./pages/Dashboard";
 import Shipments from "./pages/shipments/Shipments";
 import Expenses from "./pages/expenses/Expenses";
+import Settings from "./pages/settings/Settings";
 import { AppDataProvider } from "./context/AppDataContext";
 import { getCurrentUser } from "./utils/auth";
 
@@ -53,6 +54,7 @@ function App() {
         <Route path="vehicles" element={<Vehicles />} />
         <Route path="drivers" element={<Drivers />} />
         <Route path="expenses" element={<Expenses />} />
+        <Route path="settings" element={<Settings />} />
 
         {/* Redirect unimplemented modules */}
         <Route

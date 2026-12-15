@@ -88,7 +88,9 @@ function Sidebar() {
       <div className="sidebar-bottom">
         <NavLink
           to="/dashboard/settings"
-          className="sidebar-link"
+          className={({ isActive }) =>
+            `sidebar-link ${isActive ? "active" : ""}`
+          }
           title={collapsed ? "Settings" : ""}
         >
           <Settings size={19} />

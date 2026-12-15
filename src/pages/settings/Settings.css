@@ -1,0 +1,251 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #0a1e38;
+}
+
+.settings-heading h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #0a1e38;
+}
+
+.settings-heading p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 860px;
+}
+
+.settings-card {
+  background: #ffffff;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f4;
+  margin-bottom: 20px;
+}
+
+.settings-card-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf8f6;
+  color: #109b91;
+}
+
+.settings-card-header h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0a1e38;
+}
+
+.settings-card-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #718096;
+}
+
+.settings-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.settings-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f7f5;
+  color: #109b91;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.settings-profile-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-profile-meta strong {
+  color: #0a1e38;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settings-profile-meta span {
+  color: #718096;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settings-field label {
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-field input,
+.settings-select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #24364b;
+  background: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.settings-field input:focus,
+.settings-select:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.settings-field input:disabled {
+  background: #f6f8fa;
+  color: #718096;
+  cursor: not-allowed;
+}
+
+.settings-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.settings-feedback.success {
+  background: #e9f8f2;
+  border: 1px solid #bfead7;
+  color: #12805c;
+}
+
+.settings-feedback.error {
+  background: #fff0f0;
+  border: 1px solid #ffd5d2;
+  color: #b42318;
+}
+
+.settings-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: #14b8a6;
+  color: #ffffff;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-save-btn:hover {
+  background: #0f9f91;
+}
+
+.settings-appearance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.settings-appearance-info label {
+  display: block;
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.settings-appearance-info p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.settings-select {
+  width: 200px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .settings-card {
+    padding: 18px;
+  }
+
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-appearance-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-select {
+    width: 100%;
+  }
+}
