@@ -9,17 +9,27 @@ import {
   Truck,
   Users,
   Wallet,
+  AlertTriangle,
+  Clock3,
+  Info,
 } from "lucide-react";
 import "./Header.css";
 import { getCurrentUser } from "../../utils/auth";
 import { useAppData } from "../../context/AppDataContext";
 import { searchDashboardData } from "../../utils/globalSearch";
+import { generateNotifications } from "../../utils/notifications";
 
 const CATEGORY_ICONS = {
   shipments: Package,
   vehicles: Truck,
   drivers: Users,
   expenses: Wallet,
+};
+
+const SEVERITY_ICONS = {
+  danger: AlertTriangle,
+  warning: Clock3,
+  info: Info,
 };
 
 function Header() {
@@ -31,14 +41,18 @@ function Header() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
   const searchContainerRef = useRef(null);
   const searchInputRef = useRef(null);
+  const notificationsContainerRef = useRef(null);
 
   const searchResults = useMemo(
     () => searchDashboardData(data, searchQuery),
     [data, searchQuery]
   );
+
+  const notifications = useMemo(() => generateNotifications(data), [data]);
 
   const showSearchDropdown = isSearchOpen && searchQuery.trim().length > 0;
 
@@ -50,15 +64,24 @@ function Header() {
       ) {
         setIsSearchOpen(false);
       }
+
+      if (
+        notificationsContainerRef.current &&
+        !notificationsContainerRef.current.contains(event.target)
+      ) {
+        setIsNotificationsOpen(false);
+      }
     }
 
     function handleKeyDown(event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setIsNotificationsOpen(false);
         searchInputRef.current?.focus();
         setIsSearchOpen(true);
       } else if (event.key === "Escape") {
         setIsSearchOpen(false);
+        setIsNotificationsOpen(false);
       }
     }
 
@@ -75,6 +98,9 @@ function Header() {
     const value = event.target.value;
     setSearchQuery(value);
     setIsSearchOpen(Boolean(value.trim()));
+    if (value.trim()) {
+      setIsNotificationsOpen(false);
+    }
   }
 
   function handleClearSearch() {
@@ -86,6 +112,16 @@ function Header() {
   function handleSelectSearchResult(path) {
     setIsSearchOpen(false);
     navigate(path);
+  }
+
+  function handleToggleNotifications() {
+    setIsSearchOpen(false);
+    setIsNotificationsOpen((previous) => !previous);
+  }
+
+  function handleNotificationClick(notification) {
+    setIsNotificationsOpen(false);
+    navigate(notification.path);
   }
 
   return (
@@ -176,10 +212,78 @@ function Header() {
       </div>
 
       <div className="header-actions">
-        <button className="notification-button" aria-label="Notifications">
-          <Bell size={19} />
-          <span className="notification-dot"></span>
-        </button>
+        <div className="notification-wrapper" ref={notificationsContainerRef}>
+          <button
+            type="button"
+            className="notification-button"
+            aria-label="Notifications"
+            aria-expanded={isNotificationsOpen}
+            aria-haspopup="true"
+            onClick={handleToggleNotifications}
+          >
+            <Bell size={19} />
+            {notifications.length > 0 && (
+              <span className="notification-dot"></span>
+            )}
+          </button>
+
+          {isNotificationsOpen && (
+            <div
+              className="notification-dropdown"
+              role="region"
+              aria-label="Notifications"
+            >
+              <div className="notification-dropdown-header">
+                <div>
+                  <strong>Notifications</strong>
+                  <span>{notifications.length} operational alerts</span>
+                </div>
+              </div>
+
+              {notifications.length > 0 ? (
+                <div className="notification-list">
+                  {notifications.map((notification) => {
+                    const SeverityIcon =
+                      SEVERITY_ICONS[notification.severity] || Info;
+
+                    return (
+                      <div
+                        key={notification.id}
+                        className="notification-item"
+                        onClick={() => handleNotificationClick(notification)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            handleNotificationClick(notification);
+                          }
+                        }}
+                      >
+                        <span
+                          className={`notification-icon ${notification.severity}`}
+                        >
+                          <SeverityIcon size={15} />
+                        </span>
+
+                        <div className="notification-content">
+                          <strong>{notification.title}</strong>
+                          <p>{notification.message}</p>
+                          <span>{notification.meta}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="notification-empty">
+                  <strong>All caught up</strong>
+                  <p>No active shipment or fleet alerts right now.</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="header-divider"></div>
 
