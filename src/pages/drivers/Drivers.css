@@ -4,6 +4,8 @@
   flex-direction: column;
   gap: 24px;
   color: #0a1e38;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Page heading */
@@ -121,12 +123,14 @@
   padding: 22px;
   box-shadow: 0 2px 8px rgba(10, 30, 56, 0.03);
   min-width: 0;
+  max-width: 100%;
 }
 
 .drivers-panel-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 21px;
 }
@@ -165,6 +169,7 @@
   align-items: center;
   gap: 10px;
   flex: 1;
+  min-width: 0;
   max-width: 430px;
   height: 42px;
   padding: 0 13px;
@@ -513,6 +518,16 @@
 
   .driver-modal {
     padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .driver-modal-overlay {
+    padding: 14px;
+  }
+
+  .driver-form-actions {
+    flex-wrap: wrap;
   }
 }
 

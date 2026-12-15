@@ -18,6 +18,7 @@ import {
   LogOut,
   Sun,
   Moon,
+  Menu,
 } from "lucide-react";
 import "./Header.css";
 import {
@@ -47,7 +48,7 @@ const SEVERITY_ICONS = {
   info: Info,
 };
 
-function Header() {
+function Header({ onOpenMobileMenu }) {
   const navigate = useNavigate();
   const { data } = useAppData();
   const { theme, toggleTheme } = useTheme();
@@ -215,7 +216,17 @@ function Header() {
 
   return (
     <header className="dashboard-header">
-      <div className="header-search-wrapper" ref={searchContainerRef}>
+      <div className="header-left">
+        <button
+          type="button"
+          className="mobile-menu-button"
+          onClick={() => onOpenMobileMenu?.()}
+          aria-label="Open navigation menu"
+        >
+          <Menu size={20} />
+        </button>
+
+        <div className="header-search-wrapper" ref={searchContainerRef}>
         <div className="header-search">
           <Search size={18} />
           <input
@@ -298,6 +309,7 @@ function Header() {
             )}
           </div>
         )}
+        </div>
       </div>
 
       <div className="header-actions">

@@ -8,7 +8,8 @@ import {
   Settings,
   LogOut,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  X
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -16,11 +17,14 @@ import { useState } from "react";
 import { logoutUser } from "../../utils/auth";
 import "./Sidebar.css";
 
-function Sidebar() {
+function Sidebar({ isMobileOpen = false, onCloseMobile }) {
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
 
+  const isDesktopCollapsed = collapsed && !isMobileOpen;
+
   function handleLogout() {
+    onCloseMobile?.();
     logoutUser();
     navigate("/signin", { replace: true });
   }
@@ -35,7 +39,11 @@ function Sidebar() {
   ];
 
   return (
-    <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+    <aside
+      className={`sidebar ${isDesktopCollapsed ? "collapsed" : ""} ${
+        isMobileOpen ? "mobile-open" : ""
+      }`}
+    >
       <div className="sidebar-top">
         <div className="brand">
   <div className="brand-icon">
@@ -43,7 +51,7 @@ function Sidebar() {
     <i></i>
   </div>
 
-  {!collapsed && (
+  {!isDesktopCollapsed && (
     <div className="brand-name">
       <h2>Transit<span>OS</span></h2>
       <span className="brand-tagline">LOGISTICS MANAGEMENT</span>
@@ -52,16 +60,26 @@ function Sidebar() {
 </div>
 
         <button
-          className="collapse-button"
+          type="button"
+          className="collapse-button desktop-collapse-button"
           onClick={() => setCollapsed(!collapsed)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
         </button>
+
+        <button
+          type="button"
+          className="mobile-close-button"
+          onClick={() => onCloseMobile?.()}
+          aria-label="Close navigation menu"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       <div className="sidebar-section-label">
-        {!collapsed && "WORKSPACE"}
+        {!isDesktopCollapsed && "WORKSPACE"}
       </div>
 
       <nav className="sidebar-nav">
@@ -73,13 +91,14 @@ function Sidebar() {
               key={item.path}
               to={item.path}
               end={item.path === "/dashboard"}
+              onClick={() => onCloseMobile?.()}
               className={({ isActive }) =>
                 `sidebar-link ${isActive ? "active" : ""}`
               }
-              title={collapsed ? item.name : ""}
+              title={isDesktopCollapsed ? item.name : ""}
             >
               <Icon size={19} />
-              {!collapsed && <span>{item.name}</span>}
+              {!isDesktopCollapsed && <span>{item.name}</span>}
             </NavLink>
           );
         })}
@@ -88,23 +107,24 @@ function Sidebar() {
       <div className="sidebar-bottom">
         <NavLink
           to="/dashboard/settings"
+          onClick={() => onCloseMobile?.()}
           className={({ isActive }) =>
             `sidebar-link ${isActive ? "active" : ""}`
           }
-          title={collapsed ? "Settings" : ""}
+          title={isDesktopCollapsed ? "Settings" : ""}
         >
           <Settings size={19} />
-          {!collapsed && <span>Settings</span>}
+          {!isDesktopCollapsed && <span>Settings</span>}
         </NavLink>
 
         <button
           type="button"
           className="sidebar-link logout-link sidebar-logout-button"
           onClick={handleLogout}
-          title={collapsed ? "Logout" : ""}
+          title={isDesktopCollapsed ? "Logout" : ""}
         >
           <LogOut size={19} />
-          {!collapsed && <span>Logout</span>}
+          {!isDesktopCollapsed && <span>Logout</span>}
         </button>
       </div>
     </aside>

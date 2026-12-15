@@ -10,6 +10,32 @@
   gap: 20px;
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-menu-button {
+  display: none;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #637187;
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.mobile-menu-button:hover {
+  background: #f6f8fa;
+  color: #0a1e38;
+}
+
 .header-search-wrapper {
   position: relative;
   flex: 0 1 340px;
@@ -584,10 +610,14 @@
   color: #c53030;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .dashboard-header {
     padding: 0 20px;
     gap: 14px;
+  }
+
+  .mobile-menu-button {
+    display: grid;
   }
 
   .header-actions {
@@ -598,21 +628,38 @@
 
 @media (max-width: 650px) {
   .dashboard-header {
-    height: 66px;
-    padding: 0 15px;
+    height: 64px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .header-left {
+    gap: 8px;
   }
 
   .header-search-wrapper {
     flex: 1;
+    max-width: none;
     min-width: 0;
   }
 
   .header-search {
     width: 100%;
+    max-width: none;
+    height: 38px;
+    padding: 0 10px;
+    gap: 8px;
   }
 
-  .header-search-dropdown {
-    width: calc(100vw - 30px);
+  .header-search-dropdown,
+  .notification-dropdown,
+  .profile-dropdown {
+    position: fixed;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
   }
 
   .search-shortcut,
@@ -622,13 +669,30 @@
     display: none;
   }
 
-  .header-actions {
-    gap: 10px;
+  .mobile-menu-button,
+  .theme-toggle-button,
+  .notification-button {
+    width: 36px;
+    height: 36px;
   }
 
-  .notification-dropdown {
-    right: -48px;
-    width: calc(100vw - 30px);
+  .admin-profile {
+    padding: 2px;
+    gap: 0;
+  }
+
+  .admin-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-icon-actions {
+    gap: 6px;
   }
 }
 
@@ -711,6 +775,7 @@
   background: var(--tos-bg-hover);
 }
 
+[data-theme="dark"] .mobile-menu-button,
 [data-theme="dark"] .theme-toggle-button,
 [data-theme="dark"] .notification-button {
   background: var(--tos-bg-muted);
@@ -718,6 +783,7 @@
   color: var(--tos-text-secondary);
 }
 
+[data-theme="dark"] .mobile-menu-button:hover,
 [data-theme="dark"] .theme-toggle-button:hover,
 [data-theme="dark"] .notification-button:hover {
   background: var(--tos-bg-hover);

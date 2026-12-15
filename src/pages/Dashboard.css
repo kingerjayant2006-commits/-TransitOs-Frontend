@@ -3,6 +3,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .overview-heading {
@@ -368,24 +370,30 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 750px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .stat-card {
-    padding: 13px;
-    gap: 9px;
+    padding: 15px;
+    gap: 11px;
   }
 
   .stat-icon {
-    width: 35px;
-    height: 35px;
+    width: 38px;
+    height: 38px;
   }
 
   .stat-information h2 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .overview-heading {
@@ -397,21 +405,33 @@
   }
 }
 
+@media (max-width: 650px) {
+  .overview-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-disclaimer {
+    text-align: left;
+  }
+}
+
 @media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
   .overview-date {
-    padding: 8px;
+    padding: 9px 12px;
   }
 
   .overview-date strong {
-    font-size: 10px;
+    font-size: 11px;
   }
 
-  .stat-card {
-    flex-direction: column;
-  }
-
-  .dashboard-panel {
-    padding: 15px;
+  .dashboard-panel,
+  .expense-overview-panel {
+    padding: 16px;
   }
 
   .trend-chart {

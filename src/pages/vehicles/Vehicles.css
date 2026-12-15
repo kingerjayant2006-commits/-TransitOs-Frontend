@@ -8,6 +8,8 @@
   flex-direction: column;
   gap: 24px;
   color: #0a1e38;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Page Heading */
@@ -128,6 +130,8 @@
   border-radius: 12px;
   padding: 22px;
   box-shadow: 0 2px 8px rgba(10, 30, 56, 0.03);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .vehicle-form-heading,
@@ -237,6 +241,7 @@
 
 .vehicle-search {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -432,6 +437,16 @@
   .vehicle-form-card,
   .vehicle-table-card {
     padding: 15px;
+  }
+
+  .vehicle-form-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .vehicle-stats {
+    grid-template-columns: 1fr;
   }
 }
 

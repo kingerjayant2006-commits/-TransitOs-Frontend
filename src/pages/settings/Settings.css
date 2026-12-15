@@ -3,6 +3,8 @@
   flex-direction: column;
   gap: 24px;
   color: #0a1e38;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .settings-heading h1 {
@@ -22,7 +24,9 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  width: 100%;
   max-width: 860px;
+  min-width: 0;
 }
 
 .settings-card {
@@ -30,6 +34,8 @@
   border: 1px solid #e8edf2;
   border-radius: 12px;
   padding: 24px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .settings-card-header {
@@ -126,6 +132,7 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
 }
 
 .settings-field label {
@@ -246,6 +253,14 @@
   }
 
   .settings-select {
+    width: 100%;
+  }
+
+  .settings-form-actions {
+    justify-content: stretch;
+  }
+
+  .settings-save-btn {
     width: 100%;
   }
 }

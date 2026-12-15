@@ -2,6 +2,8 @@
 .expenses-page {
   padding: 28px;
   color: #0a1e38;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .expenses-heading {
@@ -82,6 +84,8 @@
   border-radius: 12px;
   padding: 22px;
   box-shadow: 0 3px 12px rgba(10, 30, 56, 0.04);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .expenses-table-heading {
@@ -160,6 +164,12 @@
   background: #f8fafc;
 }
 
+@media (max-width: 1023px) {
+  .expenses-page {
+    padding: 0;
+  }
+}
+
 @media (max-width: 1000px) {
   .expense-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -167,14 +177,15 @@
 }
 
 @media (max-width: 600px) {
-  .expenses-page {
-    padding: 18px;
-  }
-
   .expenses-heading,
   .expenses-table-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .expenses-table-panel,
+  .expense-summary-card {
+    padding: 16px;
   }
 
   .expense-summary {
@@ -183,6 +194,17 @@
 
   .expense-search {
     width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-modal-overlay {
+    padding: 14px;
+  }
+
+  .expense-modal {
+    padding: 18px;
   }
 }
 .expense-modal-overlay {

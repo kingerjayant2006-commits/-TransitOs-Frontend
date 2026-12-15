@@ -4,6 +4,8 @@
   flex-direction: column;
   gap: 24px;
   color: #0a1e38;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .shipments-heading,
@@ -116,6 +118,8 @@
   border: 1px solid #e8edf2;
   border-radius: 12px;
   padding: 22px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .shipment-form-heading {
@@ -351,13 +355,28 @@
     align-items: stretch;
   }
 
+  .shipment-search {
+    width: 100%;
+    min-width: 0;
+  }
+
   .shipment-filters select {
     width: 100%;
+  }
+
+  .shipment-form-actions {
+    flex-wrap: wrap;
   }
 
   .shipment-form-panel,
   .shipments-table-panel {
     padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shipment-summary {
+    grid-template-columns: 1fr;
   }
 }
 
