@@ -152,6 +152,14 @@
   gap: 6px;
 }
 
+.sidebar-logout-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
 .logout-link:hover {
   color: #d64c4c;
   background: #fff3f3;

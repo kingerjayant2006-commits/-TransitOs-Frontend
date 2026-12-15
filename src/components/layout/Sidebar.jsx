@@ -4,22 +4,26 @@ import {
   Package,
   Truck,
   Users,
-  MapPin,
-  History,
   Wallet,
-  ChartNoAxesCombined,
   Settings,
   LogOut,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { logoutUser } from "../../utils/auth";
 import "./Sidebar.css";
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logoutUser();
+    navigate("/signin", { replace: true });
+  }
 
   const menuItems = [
     { name: "Overview", path: "/dashboard", icon: LayoutDashboard },
@@ -91,10 +95,15 @@ function Sidebar() {
           {!collapsed && <span>Settings</span>}
         </NavLink>
 
-        <NavLink to="/signin" className="sidebar-link logout-link">
+        <button
+          type="button"
+          className="sidebar-link logout-link sidebar-logout-button"
+          onClick={handleLogout}
+          title={collapsed ? "Logout" : ""}
+        >
           <LogOut size={19} />
           {!collapsed && <span>Logout</span>}
-        </NavLink>
+        </button>
       </div>
     </aside>
   );

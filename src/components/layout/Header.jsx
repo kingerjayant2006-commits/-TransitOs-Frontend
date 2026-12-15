@@ -18,7 +18,7 @@ import {
   LogOut,
 } from "lucide-react";
 import "./Header.css";
-import { getCurrentUser } from "../../utils/auth";
+import { getCurrentUser, logoutUser } from "../../utils/auth";
 import { useAppData } from "../../context/AppDataContext";
 import { searchDashboardData } from "../../utils/globalSearch";
 import {
@@ -172,8 +172,9 @@ function Header() {
   }
 
   function handleProfileLogout() {
+    logoutUser();
     setIsProfileOpen(false);
-    navigate("/signin");
+    navigate("/signin", { replace: true });
   }
 
   function markNotificationAsRead(notificationId) {

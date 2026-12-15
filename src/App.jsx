@@ -8,6 +8,17 @@ import Dashboard from "./pages/Dashboard";
 import Shipments from "./pages/shipments/Shipments";
 import Expenses from "./pages/expenses/Expenses";
 import { AppDataProvider } from "./context/AppDataContext";
+import { getCurrentUser } from "./utils/auth";
+
+function ProtectedRoute({ children }) {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return <Navigate to="/signin" replace />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
@@ -26,9 +37,11 @@ function App() {
       <Route
         path="/dashboard"
         element={
-          <AppDataProvider>
-            <DashboardLayout />
-          </AppDataProvider>
+          <ProtectedRoute>
+            <AppDataProvider>
+              <DashboardLayout />
+            </AppDataProvider>
+          </ProtectedRoute>
         }
       >
         <Route index element={<Dashboard />} />
