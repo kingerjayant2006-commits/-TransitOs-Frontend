@@ -14,6 +14,8 @@ import {
   Info,
   Check,
   CheckCheck,
+  Settings,
+  LogOut,
 } from "lucide-react";
 import "./Header.css";
 import { getCurrentUser } from "../../utils/auth";
@@ -48,6 +50,7 @@ function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [readNotificationIds, setReadNotificationIds] = useState(
     loadReadNotificationIds
   );
@@ -55,6 +58,7 @@ function Header() {
   const searchContainerRef = useRef(null);
   const searchInputRef = useRef(null);
   const notificationsContainerRef = useRef(null);
+  const profileContainerRef = useRef(null);
 
   const searchResults = useMemo(
     () => searchDashboardData(data, searchQuery),
@@ -97,17 +101,26 @@ function Header() {
       ) {
         setIsNotificationsOpen(false);
       }
+
+      if (
+        profileContainerRef.current &&
+        !profileContainerRef.current.contains(event.target)
+      ) {
+        setIsProfileOpen(false);
+      }
     }
 
     function handleKeyDown(event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setIsNotificationsOpen(false);
+        setIsProfileOpen(false);
         searchInputRef.current?.focus();
         setIsSearchOpen(true);
       } else if (event.key === "Escape") {
         setIsSearchOpen(false);
         setIsNotificationsOpen(false);
+        setIsProfileOpen(false);
       }
     }
 
@@ -126,6 +139,7 @@ function Header() {
     setIsSearchOpen(Boolean(value.trim()));
     if (value.trim()) {
       setIsNotificationsOpen(false);
+      setIsProfileOpen(false);
     }
   }
 
@@ -142,7 +156,24 @@ function Header() {
 
   function handleToggleNotifications() {
     setIsSearchOpen(false);
+    setIsProfileOpen(false);
     setIsNotificationsOpen((previous) => !previous);
+  }
+
+  function handleToggleProfile() {
+    setIsSearchOpen(false);
+    setIsNotificationsOpen(false);
+    setIsProfileOpen((previous) => !previous);
+  }
+
+  function handleNavigateToSettings() {
+    setIsProfileOpen(false);
+    navigate("/dashboard/settings");
+  }
+
+  function handleProfileLogout() {
+    setIsProfileOpen(false);
+    navigate("/signin");
   }
 
   function markNotificationAsRead(notificationId) {
@@ -368,20 +399,57 @@ function Header() {
 
         <div className="header-divider"></div>
 
+        <div className="profile-wrapper" ref={profileContainerRef}>
+          <button
+            type="button"
+            className="admin-profile"
+            onClick={handleToggleProfile}
+            aria-expanded={isProfileOpen}
+            aria-haspopup="menu"
+          >
+            <div className="admin-avatar">
+              {ownerName.charAt(0).toUpperCase()}
+            </div>
 
-<div className="admin-profile">
-  <div className="admin-avatar">
-    {ownerName.charAt(0).toUpperCase()}
-  </div>
+            <div className="admin-details">
+              <strong>{ownerName}</strong>
+              <span>Owner</span>
+            </div>
 
-  <div className="admin-details">
-    <strong>{ownerName}</strong>
-    <span>Owner</span>
-  </div>
+            <ChevronDown size={16} className="profile-chevron" />
+          </button>
 
-  <ChevronDown size={16} className="profile-chevron" />
-</div>
-  
+          {isProfileOpen && (
+            <div className="profile-dropdown" role="menu" aria-label="Profile options">
+              <div className="profile-dropdown-header">
+                <strong>{ownerName}</strong>
+                <span>{currentUser?.email || "Signed in"}</span>
+              </div>
+
+              <div className="profile-dropdown-menu">
+                <button
+                  type="button"
+                  className="profile-menu-item"
+                  role="menuitem"
+                  onClick={handleNavigateToSettings}
+                >
+                  <Settings size={15} />
+                  <span>Settings</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="profile-menu-item logout"
+                  role="menuitem"
+                  onClick={handleProfileLogout}
+                >
+                  <LogOut size={15} />
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
