@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { User, SunMedium, CheckCircle2, AlertCircle } from "lucide-react";
+import { User, SunMedium, Moon, CheckCircle2, AlertCircle } from "lucide-react";
 import { getCurrentUser, updateCurrentUserProfile } from "../../utils/auth";
+import { useTheme } from "../../context/ThemeContext";
 import "./Settings.css";
 
 function Settings() {
+  const { theme, setTheme } = useTheme();
   const [currentUser, setCurrentUser] = useState(getCurrentUser);
   const [fullName, setFullName] = useState(currentUser?.fullName || "");
   const [profileStatus, setProfileStatus] = useState({ type: "", message: "" });
-  const [selectedTheme, setSelectedTheme] = useState("light");
 
   const displayName = currentUser?.fullName || "Admin";
 
@@ -155,7 +156,7 @@ function Settings() {
         <section className="settings-card" aria-labelledby="appearance-settings-title">
           <div className="settings-card-header">
             <span className="settings-card-icon">
-              <SunMedium size={19} />
+              {theme === "dark" ? <Moon size={19} /> : <SunMedium size={19} />}
             </span>
 
             <div>
@@ -173,8 +174,8 @@ function Settings() {
             <select
               id="app-theme-select"
               className="settings-select"
-              value={selectedTheme}
-              onChange={(event) => setSelectedTheme(event.target.value)}
+              value={theme}
+              onChange={(event) => setTheme(event.target.value)}
             >
               <option value="light">Light Mode</option>
               <option value="dark">Dark Mode</option>
