@@ -348,7 +348,7 @@ function Dashboard() {
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#edf0f4"
+                  stroke="var(--tos-chart-grid)"
                 />
 
                 <XAxis

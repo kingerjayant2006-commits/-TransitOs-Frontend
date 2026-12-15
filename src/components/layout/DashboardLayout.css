@@ -34,3 +34,15 @@
     padding: 24px 16px;
   }
 }
+
+[data-theme="dark"] .dashboard-layout {
+  background: var(--tos-bg-app);
+}
+
+[data-theme="dark"] .dashboard-content h1 {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .dashboard-content p {
+  color: var(--tos-text-muted);
+}

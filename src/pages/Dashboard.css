@@ -512,3 +512,139 @@
     grid-template-columns: 1fr;
   }
 }
+
+[data-theme="dark"] .overview-heading h1,
+[data-theme="dark"] .stat-information h2,
+[data-theme="dark"] .panel-heading h3,
+[data-theme="dark"] .legend-item strong,
+[data-theme="dark"] .expense-total strong,
+[data-theme="dark"] .expense-summary-card h3 {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .overview-heading p,
+[data-theme="dark"] .panel-heading p,
+[data-theme="dark"] .stat-information p,
+[data-theme="dark"] .stat-information span,
+[data-theme="dark"] .overview-date span,
+[data-theme="dark"] .legend-item,
+[data-theme="dark"] .expense-overview-header p,
+[data-theme="dark"] .expense-total span,
+[data-theme="dark"] .expense-summary-card p,
+[data-theme="dark"] .dashboard-disclaimer {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .overview-date,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .dashboard-panel {
+  background: var(--tos-bg-surface);
+  border-color: var(--tos-border);
+  box-shadow: var(--tos-shadow-card);
+}
+
+[data-theme="dark"] .overview-date strong {
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .panel-period,
+[data-theme="dark"] .expense-summary-card {
+  background: var(--tos-bg-subtle);
+  border-color: var(--tos-border-subtle);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .stat-icon.blue {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .stat-icon.orange {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .stat-icon.green {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .stat-icon.purple {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+}
+
+[data-theme="dark"] .stat-icon.teal,
+[data-theme="dark"] .quick-action-icon {
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--tos-accent-strong);
+}
+
+[data-theme="dark"] .view-all-link {
+  color: var(--tos-accent-strong);
+}
+
+[data-theme="dark"] .shipment-table th {
+  background: var(--tos-bg-subtle);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .shipment-table td {
+  color: var(--tos-text-secondary);
+  border-bottom-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .shipment-id {
+  color: #93c5fd !important;
+}
+
+[data-theme="dark"] .amount-cell {
+  color: var(--tos-text-heading) !important;
+}
+
+[data-theme="dark"] .status-badge.delivered {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .status-badge.in-transit {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .status-badge.pending {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .status-badge.delayed {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .quick-action {
+  border-color: var(--tos-border-subtle);
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .quick-action:hover {
+  background: var(--tos-bg-hover);
+  border-color: rgba(20, 184, 166, 0.45);
+  color: var(--tos-accent-strong);
+}
+
+[data-theme="dark"] .recharts-cartesian-axis-tick-value {
+  fill: var(--tos-chart-tick);
+}
+
+[data-theme="dark"] .recharts-default-tooltip {
+  background-color: var(--tos-bg-surface) !important;
+  border: 1px solid var(--tos-border) !important;
+  border-radius: 8px;
+  color: var(--tos-text-primary) !important;
+}
+
+[data-theme="dark"] .recharts-tooltip-label,
+[data-theme="dark"] .recharts-tooltip-item {
+  color: var(--tos-text-primary) !important;
+}

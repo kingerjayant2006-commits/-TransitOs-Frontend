@@ -314,3 +314,94 @@
 .expense-delete-btn:hover {
   background: #ffe0e0;
 }
+
+[data-theme="dark"] .expenses-page,
+[data-theme="dark"] .expenses-heading h1,
+[data-theme="dark"] .expense-summary-card h2,
+[data-theme="dark"] .expenses-table-heading h3,
+[data-theme="dark"] .expense-modal-heading h2 {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .expenses-heading p,
+[data-theme="dark"] .expense-summary-card p,
+[data-theme="dark"] .expenses-table-heading p {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .expense-summary-card,
+[data-theme="dark"] .expenses-table-panel,
+[data-theme="dark"] .expense-modal {
+  background: var(--tos-bg-surface);
+  border: 1px solid var(--tos-border);
+  box-shadow: var(--tos-shadow-card);
+}
+
+[data-theme="dark"] .expense-modal-overlay {
+  background: var(--tos-modal-backdrop);
+}
+
+[data-theme="dark"] .expense-modal-heading button {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .expense-search,
+[data-theme="dark"] .expense-modal input,
+[data-theme="dark"] .expense-modal select {
+  background: var(--tos-bg-input);
+  border-color: var(--tos-border-input);
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .expense-search {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .expense-search input {
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .expense-search input::placeholder {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .expense-modal label {
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .expense-form-actions button:first-child {
+  background: var(--tos-bg-muted);
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .expenses-table th {
+  background: var(--tos-bg-subtle);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .expenses-table td {
+  color: var(--tos-text-secondary);
+  border-bottom-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .expenses-table tbody tr:hover {
+  background: var(--tos-bg-hover);
+}
+
+[data-theme="dark"] .expense-edit-btn {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .expense-edit-btn:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+[data-theme="dark"] .expense-delete-btn {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .expense-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}

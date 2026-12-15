@@ -1,3 +1,51 @@
+:root {
+  color-scheme: light;
+  --tos-bg-app: #f6f8fb;
+  --tos-bg-surface: #ffffff;
+  --tos-bg-subtle: #f8fafc;
+  --tos-bg-input: #ffffff;
+  --tos-bg-muted: #f6f8fa;
+  --tos-bg-hover: #f3f8f8;
+  --tos-border: #e8edf2;
+  --tos-border-subtle: #edf0f4;
+  --tos-border-input: #dce3eb;
+  --tos-text-heading: #0a1e38;
+  --tos-text-primary: #26364a;
+  --tos-text-secondary: #637187;
+  --tos-text-muted: #8491a3;
+  --tos-accent: #14b8a6;
+  --tos-accent-strong: #109b91;
+  --tos-shadow-dropdown: 0 10px 28px rgba(10, 30, 56, 0.08);
+  --tos-shadow-card: 0 2px 8px rgba(10, 30, 56, 0.03);
+  --tos-modal-backdrop: rgba(10, 30, 56, 0.5);
+  --tos-chart-grid: #edf0f4;
+  --tos-chart-tick: #718096;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tos-bg-app: #0f172a;
+  --tos-bg-surface: #162032;
+  --tos-bg-subtle: #1c293f;
+  --tos-bg-input: #131c2c;
+  --tos-bg-muted: #1b273b;
+  --tos-bg-hover: #1f2e45;
+  --tos-border: #28364c;
+  --tos-border-subtle: #222f44;
+  --tos-border-input: #33435c;
+  --tos-text-heading: #f1f5f9;
+  --tos-text-primary: #e2e8f0;
+  --tos-text-secondary: #cbd5e1;
+  --tos-text-muted: #94a3b8;
+  --tos-accent: #14b8a6;
+  --tos-accent-strong: #2dd4bf;
+  --tos-shadow-dropdown: 0 14px 32px rgba(2, 6, 23, 0.45);
+  --tos-shadow-card: 0 4px 14px rgba(2, 6, 23, 0.24);
+  --tos-modal-backdrop: rgba(2, 6, 23, 0.72);
+  --tos-chart-grid: #253449;
+  --tos-chart-tick: #94a3b8;
+}
+
 *{
   margin: 0;
   padding: 0;
@@ -6,8 +54,8 @@
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  background: #f6f8fb;
-  color: #26364a;
+  background: var(--tos-bg-app);
+  color: var(--tos-text-primary);
 }
 
 button,

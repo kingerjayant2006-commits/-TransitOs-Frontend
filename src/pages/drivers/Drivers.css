@@ -515,3 +515,139 @@
     padding: 20px;
   }
 }
+
+[data-theme="dark"] .drivers-page,
+[data-theme="dark"] .drivers-heading h1,
+[data-theme="dark"] .driver-stat-card h2,
+[data-theme="dark"] .drivers-panel-heading h3,
+[data-theme="dark"] .driver-name-cell strong,
+[data-theme="dark"] .driver-modal-heading h2 {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .drivers-heading p,
+[data-theme="dark"] .driver-stat-card p,
+[data-theme="dark"] .driver-stat-card span,
+[data-theme="dark"] .drivers-panel-heading p,
+[data-theme="dark"] .driver-contact,
+[data-theme="dark"] .driver-contact svg,
+[data-theme="dark"] .driver-modal-heading p,
+[data-theme="dark"] .drivers-empty {
+  color: var(--tos-text-muted) !important;
+}
+
+[data-theme="dark"] .driver-stat-card,
+[data-theme="dark"] .drivers-panel,
+[data-theme="dark"] .driver-modal {
+  background: var(--tos-bg-surface);
+  border: 1px solid var(--tos-border);
+  box-shadow: var(--tos-shadow-card);
+}
+
+[data-theme="dark"] .driver-modal-overlay {
+  background: var(--tos-modal-backdrop);
+}
+
+[data-theme="dark"] .driver-stat-icon.blue {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .driver-stat-icon.teal,
+[data-theme="dark"] .driver-avatar {
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--tos-accent-strong);
+}
+
+[data-theme="dark"] .driver-stat-icon.orange {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .driver-stat-icon.purple {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+}
+
+[data-theme="dark"] .driver-count {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .driver-search,
+[data-theme="dark"] .driver-filter,
+[data-theme="dark"] .driver-form-group input,
+[data-theme="dark"] .driver-form-group select {
+  background: var(--tos-bg-input);
+  border-color: var(--tos-border-input);
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .driver-search input {
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .driver-search input::placeholder {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .drivers-table thead {
+  background: var(--tos-bg-subtle);
+}
+
+[data-theme="dark"] .drivers-table th {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .drivers-table td {
+  color: var(--tos-text-secondary);
+  border-bottom-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .drivers-table tbody tr:hover {
+  background: var(--tos-bg-hover);
+}
+
+[data-theme="dark"] .driver-status-select.available {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .driver-status-select.on-trip {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .driver-status-select.on-leave {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .driver-action-btn.edit {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .driver-action-btn.edit:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+[data-theme="dark"] .driver-action-btn.delete {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .driver-action-btn.delete:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+[data-theme="dark"] .driver-modal-close,
+[data-theme="dark"] .driver-cancel-btn {
+  background: var(--tos-bg-muted);
+  border-color: var(--tos-border);
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .driver-form-group label {
+  color: var(--tos-text-secondary);
+}

@@ -249,3 +249,66 @@
     width: 100%;
   }
 }
+
+[data-theme="dark"] .settings-page,
+[data-theme="dark"] .settings-heading h1,
+[data-theme="dark"] .settings-card-header h2,
+[data-theme="dark"] .settings-profile-meta strong {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .settings-heading p,
+[data-theme="dark"] .settings-card-header p,
+[data-theme="dark"] .settings-profile-meta span,
+[data-theme="dark"] .settings-appearance-info p {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .settings-card {
+  background: var(--tos-bg-surface);
+  border-color: var(--tos-border);
+}
+
+[data-theme="dark"] .settings-card-header {
+  border-bottom-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .settings-card-icon,
+[data-theme="dark"] .settings-avatar {
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--tos-accent-strong);
+}
+
+[data-theme="dark"] .settings-profile-summary {
+  background: var(--tos-bg-subtle);
+  border-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .settings-field label,
+[data-theme="dark"] .settings-appearance-info label {
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .settings-field input,
+[data-theme="dark"] .settings-select {
+  background: var(--tos-bg-input);
+  border-color: var(--tos-border-input);
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .settings-field input:disabled {
+  background: var(--tos-bg-muted);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .settings-feedback.success {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .settings-feedback.error {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}

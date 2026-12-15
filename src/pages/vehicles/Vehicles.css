@@ -479,3 +479,150 @@
   background: #fdecec;
   color: #c24141;
 }
+
+[data-theme="dark"] .vehicles-page,
+[data-theme="dark"] .vehicles-heading h1,
+[data-theme="dark"] .vehicle-stat-card h2,
+[data-theme="dark"] .vehicle-form-heading h2,
+[data-theme="dark"] .vehicle-table-heading h2 {
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .vehicles-heading p,
+[data-theme="dark"] .vehicle-stat-card p,
+[data-theme="dark"] .vehicle-table-heading p,
+[data-theme="dark"] .vehicle-empty {
+  color: var(--tos-text-muted) !important;
+}
+
+[data-theme="dark"] .vehicle-add-btn,
+[data-theme="dark"] .vehicle-save-btn {
+  background: #14b8a6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .vehicle-add-btn:hover,
+[data-theme="dark"] .vehicle-save-btn:hover {
+  background: #0f9f91;
+}
+
+[data-theme="dark"] .vehicle-stat-card,
+[data-theme="dark"] .vehicle-form-card,
+[data-theme="dark"] .vehicle-table-card {
+  background: var(--tos-bg-surface);
+  border-color: var(--tos-border);
+  box-shadow: var(--tos-shadow-card);
+}
+
+[data-theme="dark"] .vehicle-stat-icon.total {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .vehicle-stat-icon.available {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .vehicle-stat-icon.on-trip {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .vehicle-stat-icon.maintenance {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .vehicle-close-btn,
+[data-theme="dark"] .vehicle-cancel-btn {
+  background: var(--tos-bg-muted);
+  border-color: var(--tos-border);
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .vehicle-cancel-btn:hover {
+  background: var(--tos-bg-hover);
+  color: var(--tos-text-heading);
+}
+
+[data-theme="dark"] .vehicle-field label {
+  color: var(--tos-text-secondary);
+}
+
+[data-theme="dark"] .vehicle-field input,
+[data-theme="dark"] .vehicle-field select,
+[data-theme="dark"] .vehicle-filter,
+[data-theme="dark"] .vehicle-inline-select {
+  background: var(--tos-bg-input);
+  border-color: var(--tos-border-input);
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .vehicle-search {
+  background: var(--tos-bg-input);
+  border-color: var(--tos-border-input);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .vehicle-search input {
+  color: var(--tos-text-primary);
+}
+
+[data-theme="dark"] .vehicle-search input::placeholder {
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .vehicle-table th {
+  background: var(--tos-bg-subtle);
+  color: var(--tos-text-muted);
+}
+
+[data-theme="dark"] .vehicle-table td {
+  color: var(--tos-text-secondary);
+  border-bottom-color: var(--tos-border-subtle);
+}
+
+[data-theme="dark"] .vehicle-registration {
+  color: var(--tos-text-heading) !important;
+}
+
+[data-theme="dark"] .vehicle-status-select.status-available,
+[data-theme="dark"] .status-available {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .vehicle-status-select.status-on-trip,
+[data-theme="dark"] .status-on-trip {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .vehicle-status-select.status-maintenance,
+[data-theme="dark"] .status-maintenance {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .vehicle-edit-btn {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .vehicle-edit-btn:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+[data-theme="dark"] .vehicle-delete-btn {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .vehicle-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+[data-theme="dark"] .vehicle-error {
+  color: #fca5a5;
+}
