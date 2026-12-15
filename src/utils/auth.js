@@ -1,4 +1,3 @@
-
 const USERS_KEY = "transitos_users";
 const CURRENT_USER_KEY = "transitos_current_user";
 

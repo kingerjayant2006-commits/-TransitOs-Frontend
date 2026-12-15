@@ -1,4 +1,3 @@
-
 import { getCurrentUser } from "../utils/auth";
 
 import {
